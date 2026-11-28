@@ -218,5 +218,185 @@ export const newCatalog = {
       "description": "Shield + ruler",
       "src": "assets/proposal-8c855a65-4a87-4dae-bcbd-439c0a2c6e6c-C.svg"
     }
+  ],
+  "apt-rooms": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "דירה עם שמות בכל חדר",
+      "src": "assets/new-apartment-rooms-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "חדר חדש עם תגית",
+      "src": "assets/new-apartment-rooms-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "מטבח מופרד מטר מהמשטח",
+      "src": "assets/new-apartment-rooms-detail.svg"
+    }
+  ],
+  "topo-lines": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "קווי גובה על רמפה",
+      "src": "assets/new-topo-lines-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "מפלס יחסי ו\"=\" מוחלט",
+      "src": "assets/new-topo-lines-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "שרשרת מידות בין קירות בטון",
+      "src": "assets/new-topo-lines-detail.svg"
+    }
+  ],
+  "dim-selection": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "שרשרת פתחים לאורך קיר",
+      "src": "assets/new-dim-selection-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "בחירה ומידה",
+      "src": "assets/new-dim-selection-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "רכיב ממוקם מהקירות",
+      "src": "assets/new-dim-selection-detail.svg"
+    }
+  ],
+  "detail-catalog": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "ספר פרטים",
+      "src": "assets/new-detail-catalog-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "חיפוש בין פרטים",
+      "src": "assets/new-detail-catalog-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "הפניה לפרט",
+      "src": "assets/new-detail-catalog-detail.svg"
+    }
+  ],
+  "detail-sheets": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "גליון שמתמלא בפרטים",
+      "src": "assets/new-detail-sheets-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "פרט נכנס למקום פנוי",
+      "src": "assets/new-detail-sheets-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "סידור מחדש של גליונות",
+      "src": "assets/new-detail-sheets-detail.svg"
+    }
+  ],
+  "list-realviews": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "תוכנית, חזית וחתך בגליון",
+      "src": "assets/new-list-realviews-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "מופע אחד בחתך",
+      "src": "assets/new-list-realviews-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "מקרא מתחלף במבט אמיתי",
+      "src": "assets/new-list-realviews-detail.svg"
+    }
+  ],
+  "metalwork-list": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "דף A4 עם פריט וטבלה",
+      "src": "assets/new-metalwork-list-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "שער מסגרות",
+      "src": "assets/new-metalwork-list-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "דלת ונתוני פריט",
+      "src": "assets/new-metalwork-list-detail.svg"
+    }
+  ],
+  "project-profile": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "כרטיס פרויקט",
+      "src": "assets/new-project-profile-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "מידע על הבניין",
+      "src": "assets/new-project-profile-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "גוש וחלקה",
+      "src": "assets/new-project-profile-detail.svg"
+    }
+  ],
+  "a99604a3-8fec-4586-95ad-f31ceab2834f": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "קווי גובה על רמפה",
+      "src": "assets/new-topo-lines-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "מפלס יחסי ו\"=\" מוחלט",
+      "src": "assets/new-topo-lines-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "שרשרת מידות בין קירות בטון",
+      "src": "assets/new-topo-lines-detail.svg"
+    }
   ]
 };
