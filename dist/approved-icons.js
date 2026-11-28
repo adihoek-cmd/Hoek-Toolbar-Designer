@@ -27,6 +27,42 @@ export const approvedIcons = {
   "8c855a65-4a87-4dae-bcbd-439c0a2c6e6c": {
     "key": "B",
     "src": "assets/approved-8c855a65-4a87-4dae-bcbd-439c0a2c6e6c.svg"
+  },
+  "apt-rooms": {
+    "key": "symbol",
+    "src": "assets/new-apartment-rooms-symbol.svg"
+  },
+  "a99604a3-8fec-4586-95ad-f31ceab2834f": {
+    "key": "line",
+    "src": "assets/new-topo-lines-line.svg"
+  },
+  "topo-lines": {
+    "key": "line",
+    "src": "assets/new-topo-lines-line.svg"
+  },
+  "dim-selection": {
+    "key": "symbol",
+    "src": "assets/new-dim-selection-symbol.svg"
+  },
+  "detail-catalog": {
+    "key": "symbol",
+    "src": "assets/new-detail-catalog-symbol.svg"
+  },
+  "detail-sheets": {
+    "key": "symbol",
+    "src": "assets/new-detail-sheets-symbol.svg"
+  },
+  "list-realviews": {
+    "key": "line",
+    "src": "assets/new-list-realviews-line.svg"
+  },
+  "metalwork-list": {
+    "key": "detail",
+    "src": "assets/new-metalwork-list-detail.svg"
+  },
+  "project-profile": {
+    "key": "line",
+    "src": "assets/new-project-profile-line.svg"
   }
 };
 export function applyApprovedIcons(state){let count=0;for(const n of state.nodes){const a=approvedIcons[n.id];if(a&&!n.icon){n.icon=a.src;n.iconChoice='approved-'+a.key;count++;}}return count;}
