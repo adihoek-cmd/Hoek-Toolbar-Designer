@@ -398,5 +398,25 @@ export const newCatalog = {
       "description": "שרשרת מידות בין קירות בטון",
       "src": "assets/new-topo-lines-detail.svg"
     }
+  ],
+  "metalwork-table": [
+    {
+      "key": "line",
+      "title": "קווי",
+      "description": "טבלת פריטים",
+      "src": "assets/new-metalwork-table-line.svg"
+    },
+    {
+      "key": "symbol",
+      "title": "סמלי",
+      "description": "שער וטבלה",
+      "src": "assets/new-metalwork-table-symbol.svg"
+    },
+    {
+      "key": "detail",
+      "title": "חלופה נוספת",
+      "description": "דף טבלה ממוספר",
+      "src": "assets/new-metalwork-table-detail.svg"
+    }
   ]
 };
