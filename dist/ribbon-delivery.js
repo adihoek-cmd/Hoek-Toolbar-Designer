@@ -44,3 +44,26 @@ export function addBuilt(state,deployment,id){
  const siblings=state.nodes.filter(x=>x.parent===parent),before=p&&siblings[a.order];
  before?state.nodes.splice(state.nodes.indexOf(before),0,node):siblings.length?state.nodes.splice(state.nodes.indexOf(siblings.at(-1))+1,0,node):state.nodes.push(node);return node;
 }
+// Explicit owner action: make the whole plan follow the delivered ribbon in one undoable step.
+// Built items get their built place, order, type, name, tooltip and command; icons, notes, status and priority stay.
+// Built items missing from the plan are added (buttons marked for testing). Planned buttons that the release no longer
+// has (they carry a command, so they were built once) move to the ideas list; planned stacks and pulldowns that end up empty are removed. Ideas are never touched.
+export function alignToBuilt(state,deployment){
+ const built=deployment.nodes,byId=new Map(state.nodes.map(n=>[n.id,n])),builtIds=new Set(built.map(n=>n.id)),out=[],report={added:[],moved:[],renamed:[],toIdeas:[],removed:[]};
+ const kids=new Map();for(const a of built){if(!kids.has(a.parent))kids.set(a.parent,[]);kids.get(a.parent).push(a);}for(const l of kids.values())l.sort((x,y)=>x.order-y.order);
+ const inRibbon=n=>{const seen=new Set();for(let p=n;p&&!seen.has(p.id);p=byId.get(p.parent)){seen.add(p.id);if(p.parent==='ribbon')return true;if(p.parent==='backlog')return false;}return false;};
+ const planned=new Map(state.nodes.map(n=>[n.id,{parent:n.parent,inRibbon:inRibbon(n)}]));
+ const walk=parent=>{for(const a of kids.get(parent)||[]){let n=byId.get(a.id);
+  if(!n){n={id:a.id,type:a.type,parent:a.parent,label:a.label,icon:'',status:'testing',priority:'normal',notes:'',fix:'',tooltip:a.tooltip,fixedVersion:'',source:{...(a.command?{command:a.command}:{}),delivery:deployment.deliveryId}};report.added.push(a.label);}
+  else{if(n.parent!==a.parent)report.moved.push(a.label);if(a.type==='button'&&n.label!==a.label)report.renamed.push(a.label);n.parent=a.parent;n.type=a.type;n.label=a.label;n.tooltip=a.tooltip;if(a.type==='button')n.source={...(n.source||{}),command:a.command};}
+  out.push(n);walk(a.id);}};
+ walk('ribbon');
+ const rest=state.nodes.filter(n=>!builtIds.has(n.id)),dropped=new Set();
+ for(const n of rest){const p=planned.get(n.id);if(!p.inRibbon)continue;
+  if(n.type==='separator'){dropped.add(n.id);report.removed.push(n.label);}
+  else if(n.type==='button'&&n.source?.command){n.parent='backlog';report.toIdeas.push(n.label);}}
+ // Containers that the release does not have: keep one only while something planned (an idea) still sits in it.
+ let changed=true;while(changed){changed=false;for(const n of rest)if(!dropped.has(n.id)&&planned.get(n.id).inRibbon&&['panel','stack','dropdown'].includes(n.type)&&!state.nodes.some(c=>c.parent===n.id&&!dropped.has(c.id))){dropped.add(n.id);report.removed.push(n.label);changed=true;}}
+ state.nodes.splice(0,state.nodes.length,...out,...rest.filter(n=>!dropped.has(n.id)));
+ return report;
+}
