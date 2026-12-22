@@ -1,4 +1,5 @@
-export const recentTools=[
+import {v36Tools,v36Options} from './v36-icon-options.js';
+const earlierTools=[
   {
     "id": "metalwork-list",
     "type": "button",
@@ -284,4 +285,6 @@ const groups={
 };
 const specs=[{"id":"metalwork-list","aliases":["metalworklist","metalworkpages"],"command":"HoekAI.Ribbon.Commands.MetalworkListCommand"},{"id":"detail-catalog","aliases":["detailcatalog","catalogdetails","detailscatalog"],"command":"HoekAI.Ribbon.Commands.DetailCatalogCommand"},{"id":"detail-sheets","aliases":["detailsheets"],"command":"HoekAI.Ribbon.Commands.DetailSheetsCommand"},{"id":"list-realviews","aliases":["listrealviews","realviewsoneinstance"],"command":"HoekAI.Ribbon.Commands.ListRealViewsCommand"},{"id":"project-profile","aliases":["projectprofile"],"command":"HoekAI.Ribbon.Commands.ProjectProfileCommand"},{"id":"apt-rooms","aliases":["apartmentrooms"],"command":"HoekAI.Ribbon.Commands.ApartmentRoomsCommand"},{"id":"dim-selection","aliases":["dimselection"],"command":"HoekAI.Ribbon.Commands.DimSelectionCommand"},{"id":"topo-lines","aliases":["topolines","a99604a38fec458695adf31ceab2834f"],"command":"HoekAI.Ribbon.Commands.TopoLinesCommand"}];
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-export function recentOptions(n){const keys=[n.id,n.label,n.command,n.source?.id,n.source?.command].map(norm);const match=specs.find(s=>[s.id,...s.aliases,s.command].map(norm).some(k=>keys.includes(k)));return match?groups[match.id]:[];}
+export function recentOptions(n){const keys=[n.id,n.label,n.command,n.source?.id,n.source?.command].map(norm);const match=specs.find(s=>[s.id,...s.aliases,s.command].map(norm).some(k=>keys.includes(k)));return match?groups[match.id]:v36Options(n);}
+
+export const recentTools=[...earlierTools,...v36Tools];
